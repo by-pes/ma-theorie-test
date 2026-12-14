@@ -1,0 +1,116 @@
+name: Copie isolée de Ma-Théorie
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/copie-test.yml']
+permissions:
+  contents: write
+jobs:
+  copie:
+    if: github.repository == 'by-pes/ma-theorie-test' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier les dix fichiers et créer la copie de test une seule fois
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = 'by-pes/ma-theorie-test'
+          test ! -e index.pck
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          from hashlib import md5, sha256
+          import json, re, time
+
+          revision = '5135a316c36b1c7fd0b10b650d5a361a4487e885'
+          base = 'https://raw.githubusercontent.com/by-pes/by-pes.github.io/' + revision + '/ma-theorie/'
+
+          def check(data, expected):
+              digest = sha256(data).hexdigest()
+              if digest != expected:
+                  raise ValueError('SHA-256 inattendu ' + digest)
+
+          def get(name):
+              for attempt in range(3):
+                  try:
+                      with urlopen(base + name, timeout=60) as response:
+                          return response.read()
+                  except OSError:
+                      if attempt == 2:
+                          raise
+                      time.sleep(2)
+
+          def save(name, data, expected):
+              check(data, expected)
+              with Path(name).open('xb') as dest:
+                  dest.write(data)
+              print('Vérifié', name, expected)
+
+          # L'export de référence est contrôlé avant toute opération à position fixe.
+          pack = bytearray(get('index.pck'))
+          check(pack, 'a739b0f3bac8691af93bdfdf0f809025bdacb5b5ee67cadf605893c1449e8e4c')
+
+          def put(start, size, hash_at, payload):
+              json.loads(payload)
+              assert len(payload) <= size
+              assert md5(pack[start:start+size]).digest() == pack[hash_at:hash_at+16]
+              data = payload.ljust(size, b' ')
+              pack[start:start+size] = data
+              pack[hash_at:hash_at+16] = md5(data).digest()
+
+          cfg = bytes(pack[34701872:34701872+95849])
+          for key in (b'compte_ecole_identifiant_google', b'lien_devoir_classroom', b'suivi_enseignant'):
+              cfg, count = re.subn(rb'("'+key+rb'"\s*:\s*\{\s*"valeur"\s*:\s*)"[^"]+"', rb'\1""', cfg)
+              assert count == 1
+          cfg = re.sub(rb'("compte_ecole_obligatoire"\s*:\s*\{\s*"valeur"\s*:\s*)true', rb'\1false', cfg)
+          put(34701872, 95849, 37015224, cfg)
+          vid = re.sub(rb'https://drive\.google\.com/[^"]+', b'', bytes(pack[34853936:34853936+75701]))
+          put(34853936, 75701, 37015468, vid)
+          save('index.pck', pack, '6dadecdae45486cd3405283140f4d3b1c4475c2d58ccabb8d38e53aade752315')
+
+          js = get('index.js').replace(b'IDBFS.indexedDB().open(name,IDBFS.DB_VERSION)', b'IDBFS.indexedDB().open("ma-theorie-test-5135a316:"+name,IDBFS.DB_VERSION)')
+          save('index.js', js, '054fc378b3ef7a7f5833880e0972022ec668272461944ad929f88ab14a970eb9')
+          for name, digest in {
+              'index.wasm': '26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6',
+              'index.audio.position.worklet.js': 'be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8',
+              'index.audio.worklet.js': '5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3',
+              'index.apple-touch-icon.png': '85bed7350e8252141e6ee20b8d0e2914cacbc0e0b66438e78d13dd383b66caa3',
+              'index.icon.png': 'b5a6972cef0770d0e6162ac88841541aa38946fa4411c102ee452a0fb5452054',
+              'index.png': '3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e',
+              'version.txt': 'ac6f956526db445f0e937af2b0dda355d3bcf53aaa65d0e8ea2be7734276f34d'
+          }.items():
+              save(name, get(name), digest)
+
+          html = get('index.html').decode()
+          check(html.encode(), '651e637211323cbe9958ab79a354e37a2d41f49711717421d042c911e20f92ac')
+          head = """<meta name="robots" content="noindex,nofollow">
+          <meta name="referrer" content="no-referrer">
+          <meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+          <script>
+          (() => {
+            // Isoler les trois operations Storage utilisees par le jeu dans cet onglet.
+            for (const method of ['getItem','setItem','removeItem']) {
+              const original = Storage.prototype[method];
+              Storage.prototype[method] = function(key, ...args) {
+                return original.call(this, 'ma-theorie-test-5135a316:' + key, ...args);
+              };
+            }
+            if(location.hash || location.search) history.replaceState(null, '', location.pathname);
+          })();
+          </script>"""
+          html = re.sub(r'<script>.*?</script>\s*(?=</head>)', '', html, flags=re.S)
+          html = re.sub(r'^[^\n]*rel="manifest"[^\n]*\n', '', html, flags=re.M)
+          html = html.replace('</head>', head + '</head>').replace('lang="en"', 'lang="fr"')
+          html = html.replace('<title>Village des mathématiques</title>', '<title>TEST · Ma-Théorie · 5135a316</title>')
+          html = html.replace(',"serviceWorker":"index.service.worker.js"', '')
+          html = html.replace('<body>', '<body><div style="position:fixed;z-index:10;right:3px;bottom:2px;color:#fff;background:#402456;font:600 11px system-ui;padding:2px 5px;border-radius:4px;pointer-events:none">TEST · 5135a316</div>')
+          save('index.html', html.encode(), '53f771a7a17e87af6fc387c514c296ffa2f6edd05ebe1126cc2529d974c89f20')
+          PY
+          touch .nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .nojekyll index.* version.txt
+          git commit -m 'Ajouter la copie de test isolée de la version 5135a316'
+          git push origin HEAD:main
