@@ -5,21 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#092f32">
+<meta name="theme-color" content="#153eb6">
 <base href="../">
 <title>MA-THÉORIE · Le village des mathématiques</title>
 <link rel="icon" href="index.icon.png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;color:#fff4d6;background:#072c30;font:16px system-ui,sans-serif}
+body{margin:0;overflow:hidden;color:#fff4d6;background:#0b237a;font:16px system-ui,sans-serif}
 #canvas{display:block;width:100vw;height:100vh;height:100dvh;outline:0;touch-action:none}
-#gate{position:fixed;inset:0;overflow:auto;display:flex;padding:24px 18px;background:radial-gradient(ellipse at 50% 35%,#19655e 0,#0e4746 41%,#05282f 90%);isolation:isolate}
+#gate{position:fixed;inset:0;overflow:auto;display:flex;padding:24px 18px;background:radial-gradient(ellipse at 50% 35%,#4169e1 0,#1944c4 41%,#0a2278 90%);isolation:isolate}
 [hidden]{display:none!important}
 #gate:before{content:"";position:fixed;inset:clamp(7px,1.5vw,20px);border:1px solid #e9c58373;border-radius:7px;pointer-events:none;z-index:-1}
 main{margin:auto;width:min(94vw,940px);display:flex;align-items:center;flex-direction:column;text-align:center}
-.embleme{display:block;width:min(95%,92vh,930px);height:auto;filter:drop-shadow(0 14px 14px #021b2480)}
+.embleme{display:block;position:relative;width:min(95%,92vh,930px);height:auto;filter:drop-shadow(0 14px 14px #030d4980)}
+.embleme img{display:block;width:100%;height:auto}
+.bulle-bd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.bulle-bd text{font:italic 900 76px "Comic Sans MS","Trebuchet MS",sans-serif;fill:#101e30;stroke:#101e30;stroke-width:1.8;stroke-linejoin:round}
 h1{font:normal clamp(1.65rem,min(5.75vw,6.4vh),3.6rem)/1.09 Georgia,serif;letter-spacing:-.032em;text-wrap:balance;margin:0 0 clamp(20px,4vh,36px)}
-button{background:linear-gradient(180deg,#ffe6ad,#f6c57b);color:#103637;border:1px solid #ffe5b0;border-radius:11px;padding:16px clamp(22px,4.4vw,55px);min-width:min(94%,320px);box-shadow:0 4px 0 #a97633,0 9px 24px #031f2066;cursor:pointer;font:700 clamp(1rem,2vw,1.15rem) system-ui,sans-serif}
+button{background:linear-gradient(180deg,#ffe6ad,#f6c57b);color:#0b2464;border:1px solid #ffe5b0;border-radius:11px;padding:16px clamp(22px,4.4vw,55px);min-width:min(94%,320px);box-shadow:0 4px 0 #a97633,0 9px 24px #040d4166;cursor:pointer;font:700 clamp(1rem,2vw,1.15rem) system-ui,sans-serif}
 button:hover{background:#ffe7ac}button:focus-visible{outline:3px solid white;outline-offset:7px}button:disabled{opacity:.76;cursor:wait}
 #info{max-width:34em;color:#f1e9d3;line-height:1.5;font-size:.95rem;margin:20px 5px 0}
 #info:empty{display:none}
@@ -32,7 +35,16 @@ progress{width:min(95%,340px);accent-color:#edb666}
 <canvas id="canvas" inert tabindex="0" aria-label="Jeu MA-THÉORIE"></canvas>
 <section id="gate">
 <main>
-<img class="embleme" src="village-3d/ma-theorie-ur.svg" width="1320" height="800" alt="MA-THÉORIE par P.-E. S.">
+<div class="embleme">
+<img src="village-3d/ma-theorie-ur.svg?v=roi1" width="1320" height="800" alt="MA-THÉORIE par P.-E. S.">
+<svg class="bulle-bd" viewBox="0 0 1320 800" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#101e30" stroke-linejoin="round" stroke-width="10">
+    <path d="M970 202 Q946 256 809 321 Q953 293 1037 225 C1151 245 1303 193 1301 116 C1299 45 1198 17 1096 29 C987 38 904 78 908 141 Q909 176 970 202Z" fill="#101e30" transform="translate(1 9)"/>
+    <path d="M970 202 Q946 256 809 321 Q953 293 1037 225 C1151 245 1303 193 1301 116 C1299 45 1198 17 1096 29 C987 38 904 78 908 141 Q909 176 970 202Z" fill="#fffdf1"/>
+  </g>
+  <text transform="rotate(-8 1104 126)" x="1104" y="151" text-anchor="middle" textLength="320" lengthAdjust="spacingAndGlyphs">hahaha !!!</text>
+</svg>
+</div>
 <h1>Village des mathématiques</h1>
 <button type="button" id="login" disabled>Se connecter avec Éduge</button>
 <progress hidden id="progress" aria-label="Chargement du jeu" max="4" value="0"></progress>
@@ -132,13 +144,14 @@ script('https://accounts.google.com/gsi/client').then(()=>{
 })();
 </script>
 <style>
-#introUr{position:fixed;z-index:99;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 39%,#136760 0%,#0a4141 46%,#04262d 100%);pointer-events:none}
-#introUr img{display:block;width:min(95vw,134vh,1180px);animation:apparitionUr .65s cubic-bezier(.12,.74,.32,1) both}
+#introUr{position:fixed;z-index:99;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 39%,#4169e1 0%,#1944c4 46%,#0a2278 100%);pointer-events:none}
+#introUr .embleme{display:block;width:min(95vw,134vh,1180px);animation:apparitionUr .65s cubic-bezier(.12,.74,.32,1) both}
 @keyframes apparitionUr{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){#introUr img{animation:none}}
+@media(prefers-reduced-motion:reduce){#introUr .embleme{animation:none}}
 </style>
-<div aria-hidden="true" id="introUr"><img alt="" src="village-3d/ma-theorie-ur.svg"></div>
+<div aria-hidden="true" id="introUr"></div>
 <script>
+document.getElementById('introUr').appendChild(document.querySelector('#gate .embleme').cloneNode(true));
 window.entreeVillageUr=function(visible){
  const zone=document.getElementById('introUr');
  if(zone)zone.style.display=visible?'flex':'none';
