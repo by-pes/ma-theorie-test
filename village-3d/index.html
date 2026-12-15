@@ -7,51 +7,44 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#092f32">
 <base href="../">
-<title>MA-THÉORIE · Le village 3D en test</title>
+<title>MA-THÉORIE · Le village des mathématiques</title>
 <link rel="icon" href="index.icon.png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#092f32;color:#fff5dc;font-family:system-ui,sans-serif}
-#canvas{display:block;width:100vw;height:100vh;height:100dvh;outline:none;touch-action:none}
-#gate{position:fixed;inset:0;display:flex;overflow:auto;padding:clamp(24px,6vw,90px);background:radial-gradient(ellipse at 72% 50%,#1c625a 0%,#103f3f 40%,#072b30 85%);isolation:isolate}
-#gate[hidden],[hidden]{display:none!important}
-#gate:before{content:"";position:fixed;inset:13px;pointer-events:none;border:1px solid #e9c58359;border-radius:6px;z-index:-1}
-main{width:min(100%,960px);margin:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
-figure{margin:0;position:relative;aspect-ratio:.93;background:#f3cfaa url("village-3d/mesopotamie.png") 94% 0/215% auto no-repeat;border:3px solid #edc283;border-radius:51% 51% 8px 8px/48% 48% 8px 8px;outline:1px solid #e6c88080;outline-offset:7px;box-shadow:0 28px 60px #051a2040}
-figcaption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#210f09e6);padding:55px 0 19px;color:#fff7de;text-align:center;border-radius:5px;font:italic 21px Georgia,serif}
-.tag{color:#edc283;font-size:.8rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
-.tag:before{content:"";width:28px;border-top:1px solid}
-h1{margin:.32em 0 .22em;font:500 clamp(50px,6.4vw,80px)/1.05 Georgia,serif;letter-spacing:-.045em}
-p{margin:1.2em 0 1.75em;color:#d9e7de;line-height:1.55;max-width:24em;font-size:clamp(1rem,1.7vw,1.14rem)}
-button{border:0;border-radius:9px;color:#0c3734;background:#f6cd88;font:700 1rem system-ui,sans-serif;padding:16px 23px;min-width:min(290px,100%);cursor:pointer;box-shadow:0 4px 0 #b78341;transition:background .15s}
-button:hover{background:#ffe3a8}button:disabled{opacity:.68;cursor:wait}button:focus-visible{outline:3px solid #fff;outline-offset:6px}
-#info{font-size:.9rem;min-height:3em;margin-top:1.2rem;line-height:1.5;color:#c9e0d6;max-width:28em}
-progress{width:min(100%,320px);accent-color:#efc276}
-@media(max-width:720px){main{display:flex;flex-direction:column-reverse;text-align:center;gap:29px}figure{width:min(51vw,29vh,225px)}figcaption{display:none}.tag{justify-content:center;font-size:.7rem}.tag:before{display:none}h1{font-size:clamp(37px,10vw,56px)}p{margin:1em auto 1.35em}#info{margin-inline:auto}}
-@media(max-height:490px){figure{display:none}main{display:block;text-align:center}.tag{justify-content:center}.tag:before{display:none}p,#info{margin:1rem auto}h1{font-size:38px}}
+body{margin:0;overflow:hidden;color:#fff4d6;background:#072c30;font:16px system-ui,sans-serif}
+#canvas{display:block;width:100vw;height:100vh;height:100dvh;outline:0;touch-action:none}
+#gate{position:fixed;inset:0;overflow:auto;display:flex;padding:24px 18px;background:radial-gradient(ellipse at 50% 35%,#19655e 0,#0e4746 41%,#05282f 90%);isolation:isolate}
+[hidden]{display:none!important}
+#gate:before{content:"";position:fixed;inset:clamp(7px,1.5vw,20px);border:1px solid #e9c58373;border-radius:7px;pointer-events:none;z-index:-1}
+main{margin:auto;width:min(94vw,940px);display:flex;align-items:center;flex-direction:column;text-align:center}
+.embleme{display:block;width:min(95%,92vh,930px);height:auto;filter:drop-shadow(0 14px 14px #021b2480)}
+h1{font:normal clamp(1.65rem,min(5.75vw,6.4vh),3.6rem)/1.09 Georgia,serif;letter-spacing:-.032em;text-wrap:balance;margin:0 0 clamp(20px,4vh,36px)}
+button{background:linear-gradient(180deg,#ffe6ad,#f6c57b);color:#103637;border:1px solid #ffe5b0;border-radius:11px;padding:16px clamp(22px,4.4vw,55px);min-width:min(94%,320px);box-shadow:0 4px 0 #a97633,0 9px 24px #031f2066;cursor:pointer;font:700 clamp(1rem,2vw,1.15rem) system-ui,sans-serif}
+button:hover{background:#ffe7ac}button:focus-visible{outline:3px solid white;outline-offset:7px}button:disabled{opacity:.76;cursor:wait}
+#info{max-width:34em;color:#f1e9d3;line-height:1.5;font-size:.95rem;margin:20px 5px 0}
+#info:empty{display:none}
+progress{width:min(95%,340px);accent-color:#edb666}
+@media(max-height:510px) and (orientation:landscape){#gate{padding:15px}main{width:92vw;display:grid;grid-template-columns:54% 44%;gap:2%}.embleme{width:100%;grid-row:1 / span 3}h1{align-self:end;font-size:clamp(1.5rem,4.2vw,2.7rem);margin:0 0 16px}button{justify-self:center;padding:13px 10px}#info{margin:12px auto}#info:empty{display:block}}
+@media(max-width:540px){.embleme{width:100%}h1{max-width:13em;margin-top:10px;font-size:clamp(1.8rem,7.7vw,2.35rem)}}
 </style>
 </head>
 <body>
 <canvas id="canvas" inert tabindex="0" aria-label="Jeu MA-THÉORIE"></canvas>
 <section id="gate">
 <main>
-<div>
-<div class="tag">MA-THÉORIE · Version test</div>
-<h1>Le village 3D</h1>
-<p>Retrouve les habitants du village et explore les époques dans le Studio 3D.</p>
+<img class="embleme" src="village-3d/ma-theorie-ur.svg" width="1320" height="800" alt="MA-THÉORIE par P.-E. S.">
+<h1>Village des mathématiques</h1>
 <button type="button" id="login" disabled>Se connecter avec Éduge</button>
 <progress hidden id="progress" aria-label="Chargement du jeu" max="4" value="0"></progress>
 <div id="info" role="status" aria-live="polite">Préparation de la connexion…</div>
-<noscript>Active JavaScript pour lancer le jeu.</noscript>
-</div>
-<figure aria-hidden="true"><figcaption>Mésopotamie</figcaption></figure>
+<noscript>Activez JavaScript pour lancer le jeu.</noscript>
 </main>
 </section>
 <script>
 'use strict';
 (() => {
-const parts=[{"size":16777216,"name":"jeu-1-f7deea7b1c.bin","hash":"f7deea7b1c0149f5799a0dbe17ae94de22e0c74ff9000f0ee7c46922733fba50"},{"size":16777216,"name":"jeu-2-0251540523.bin","hash":"02515405237d9ef80cc8e95826710ed2fa4ad8a56446f011efd30d7391fcdcb5"},{"size":16777216,"name":"jeu-3-7b9fbeefb2.bin","hash":"7b9fbeefb214c281bc67eaa14e225ec817492e5eadc14ce516b68e031728f430"},{"size":14119168,"name":"jeu-4-70653f8e6c.bin","hash":"70653f8e6cc0f30472b09a95eb543adccda729ad3b521e3a9ab4bba6f30e77b6"}];
-const size=64450816;
+const parts=[{"name":"fusion-1-fc61621f61.bin","hash":"fc61621f617bd19cad3c407f757d1051b3989965e75a51b97f6e72e299577535","size":16777216},{"name":"fusion-2-7b9bc80d6c.bin","hash":"7b9bc80d6c6750e22129fe1b6a0b2e5ab74be66e69481e39caf32b61efa8de3b","size":16777216},{"name":"fusion-3-22c35ee032.bin","hash":"22c35ee032562c66f49d4f715cc1ab7814c3b29642d446703c35729d94031be9","size":16777216},{"name":"fusion-4-b36913297a.bin","hash":"b36913297ae8b7729ec815ce6ffe95b1cde95b2bba3b66386133e0d3894e652b","size":15772344}];
+const size=66103992;
 const byId=id=>document.getElementById(id);
 const login=byId('login'), info=byId('info'), gate=byId('gate'), progress=byId('progress'), canvas=byId('canvas');
 if(location.hash||location.search)history.replaceState(null,'',location.pathname);
@@ -90,7 +83,7 @@ async function play(){
   login.hidden=true; progress.hidden=false; info.textContent='Chargement du village…';
   try{
     await script('index.js');
-    if(!Engine.isWebGLAvailable(2))return restart('Le jeu a besoin de WebGL 2. Essaie un navigateur avec accélération graphique.');
+    if(!Engine.isWebGLAvailable(2))return restart('Le jeu a besoin de WebGL 2. Essayez un navigateur avec accélération graphique.');
     // Espace de stockage distinct pour ce test sur le même domaine que le jeu officiel.
     for(const method of ['getItem','setItem','removeItem']){
       const original=Storage.prototype[method];
@@ -99,7 +92,7 @@ async function play(){
     const engine=new Engine({canvas,canvasResizePolicy:2,executable:'index',persistentPaths:[],
       args:['--main-pack','index.pck'],mainPack:'index.pck',fileSizes:{'index.wasm':37700666},
       focusCanvas:true,ensureCrossOriginIsolationHeaders:false,gdextensionLibs:[],
-      onExit:()=>restart('Partie terminée. Recharge la page pour revenir au village.')});
+      onExit:()=>restart('Partie terminée. Rechargez la page pour revenir au village.')});
     const [,data]=await Promise.all([engine.init('index'),pack()]);
     info.textContent='Ouverture du village…';
     await engine.preloadFile(data,'index.pck');
@@ -107,36 +100,49 @@ async function play(){
     await engine.start();
     gate.hidden=true;
     canvas.focus();
-  }catch{restart("Impossible d’ouvrir le village. Vérifie ta connexion et recharge la page.")}
+  }catch{restart("Impossible d’ouvrir le village. Vérifiez votre connexion et rechargez la page.")}
 }
 async function identify(result){
-  if(!result?.access_token||result.error)return reset('Connexion refusée ou annulée. Tu peux réessayer.');
+  if(!result?.access_token||result.error)return reset('Connexion refusée ou annulée. Vous pouvez réessayer.');
   info.textContent='Vérification du compte Éduge…';
   try{
     const response=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{
       headers:{Authorization:'Bearer '+result.access_token},cache:'no-store',credentials:'omit',redirect:'error'});
     if(!response.ok)throw Error('Connexion interrompue');
-    if(!await valid(await response.json()))return reset('Ce compte n’a pas accès au test. Choisis le compte Éduge autorisé.');
-  }catch{return reset('Google n’a pas pu confirmer ce compte. Réessaie dans ton navigateur habituel.')}
+    if(!await valid(await response.json()))return reset('Ce compte n’a pas accès au test. Choisissez le compte Éduge autorisé.');
+  }catch{return reset('Google n’a pas pu confirmer ce compte. Réessayez dans votre navigateur habituel.')}
   await play();
 }
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-const timeout=setTimeout(()=>restart('La connexion Google tarde à répondre. Vérifie ta connexion et réessaie.'),20000);
+const timeout=setTimeout(()=>restart('La connexion Google tarde à répondre. Vérifiez votre connexion et réessayez.'),20000);
 script('https://accounts.google.com/gsi/client').then(()=>{
   clearTimeout(timeout);
   const client=google.accounts.oauth2.initTokenClient({
     client_id:'1087669038307-bdshvkao7tv2ar92dklkaip0kk3f6j4a.apps.googleusercontent.com',scope:'openid email',include_granted_scopes:false,
     prompt:'select_account',hd:'eduge.ch',callback:identify,
-    error_callback:()=>reset('Connexion interrompue. Autorise les fenêtres de connexion et réessaie.')
+    error_callback:()=>reset('Connexion interrompue. Autorisez les fenêtres de connexion et réessayez.')
   });
   login.textContent='Se connecter avec Éduge';
   login.onclick=()=>{
-    login.disabled=true;info.textContent='Choisis ton compte dans la fenêtre Google.';
-    try{client.requestAccessToken()}catch{reset('Autorise les fenêtres de connexion et réessaie.')}
+    login.disabled=true;info.textContent='Choisissez votre compte dans la fenêtre Google.';
+    try{client.requestAccessToken()}catch{reset('Autorisez les fenêtres de connexion et réessayez.')}
   };
-  reset('Accès réservé au compte enseignant autorisé. Les sauvegardes des élèves restent séparées.');
-}).catch(()=>{clearTimeout(timeout);restart('Impossible de charger la connexion Google. Ouvre le lien dans ton navigateur habituel.')});
+  reset('');
+}).catch(()=>{clearTimeout(timeout);restart('Impossible de charger la connexion Google. Ouvrez le lien dans votre navigateur habituel.')});
 })();
+</script>
+<style>
+#introUr{position:fixed;z-index:99;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 39%,#136760 0%,#0a4141 46%,#04262d 100%);pointer-events:none}
+#introUr img{display:block;width:min(95vw,134vh,1180px);animation:apparitionUr .65s cubic-bezier(.12,.74,.32,1) both}
+@keyframes apparitionUr{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#introUr img{animation:none}}
+</style>
+<div aria-hidden="true" id="introUr"><img alt="" src="village-3d/ma-theorie-ur.svg"></div>
+<script>
+window.entreeVillageUr=function(visible){
+ const zone=document.getElementById('introUr');
+ if(zone)zone.style.display=visible?'flex':'none';
+};
 </script>
 </body>
 </html>
