@@ -21,7 +21,7 @@ main{margin:auto;width:min(94vw,940px);display:flex;align-items:center;flex-dire
 .embleme img{display:block;width:100%;height:auto}
 .bulle-bd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .bulle-bd text{font:italic 900 76px "Comic Sans MS","Trebuchet MS",sans-serif;fill:#101e30;stroke:#101e30;stroke-width:1.8;stroke-linejoin:round}
-h1{font:normal clamp(1.65rem,min(5.75vw,6.4vh),3.6rem)/1.09 Georgia,serif;letter-spacing:-.032em;text-wrap:balance;margin:0 0 clamp(20px,4vh,36px)}
+.date-jeu{display:block;font:500 clamp(.79rem,1.6vh,1rem)/1.3 system-ui,sans-serif;letter-spacing:.015em;color:#e0eaff;margin:.6rem auto 0}h1{font:normal clamp(1.65rem,min(5.75vw,6.4vh),3.6rem)/1.09 Georgia,serif;letter-spacing:-.032em;text-wrap:balance;margin:0 0 clamp(20px,4vh,36px)}
 button{background:linear-gradient(180deg,#ffe6ad,#f6c57b);color:#0b2464;border:1px solid #ffe5b0;border-radius:11px;padding:16px clamp(22px,4.4vw,55px);min-width:min(94%,320px);box-shadow:0 4px 0 #a97633,0 9px 24px #040d4166;cursor:pointer;font:700 clamp(1rem,2vw,1.15rem) system-ui,sans-serif}
 button:hover{background:#ffe7ac}button:focus-visible{outline:3px solid white;outline-offset:7px}button:disabled{opacity:.76;cursor:wait}
 #info{max-width:34em;color:#f1e9d3;line-height:1.5;font-size:.95rem;margin:20px 5px 0}
@@ -45,9 +45,9 @@ progress{width:min(95%,340px);accent-color:#edb666}
   <text transform="rotate(-8 1104 126)" x="1104" y="151" text-anchor="middle" textLength="320" lengthAdjust="spacingAndGlyphs">hahaha !!!</text>
 </svg>
 </div>
-<h1>Village des mathématiques</h1>
+<h1>Village des mathématiques<small class="date-jeu">Mise à jour du 15.12.2026</small></h1>
 <button type="button" id="login" disabled>Se connecter avec Éduge</button>
-<progress hidden id="progress" aria-label="Chargement du jeu" max="4" value="0"></progress>
+<progress hidden id="progress" aria-label="Chargement du jeu" max="5" value="0"></progress>
 <div id="info" role="status" aria-live="polite">Préparation de la connexion…</div>
 <noscript>Activez JavaScript pour lancer le jeu.</noscript>
 </main>
@@ -79,7 +79,7 @@ function script(url){
   });
 }
 async function pack(){
-  const data=new Uint8Array(size);
+  const data=new Uint8Array(size+1192784);
   let offset=0;
   for(const file of parts){
     const response=await fetch(new URL(file.name,folder),{credentials:'omit',redirect:'error'});
@@ -89,6 +89,13 @@ async function pack(){
     data.set(bytes,offset); offset+=bytes.length; progress.value++;
   }
   if(offset!==size)throw Error('Taille incorrecte');
+  const rendu=await fetch(new URL('visuel-1032f5a49e6f.bin',folder),{credentials:'omit',redirect:'error'});
+  if(!rendu.ok)throw Error('Mise à jour indisponible');
+  const habillage=new Uint8Array(await rendu.arrayBuffer());
+  if(habillage.length!==1192784||await digest(habillage)!=='1032f5a49e6f350f4444cf1404a4b127616b692da153a3535f198b667291d031')throw Error('Mise à jour incomplète');
+  data.set(habillage,size);
+  new DataView(data.buffer).setUint32(32,67230752,true);
+  progress.value++;
   return data;
 }
 async function play(){
